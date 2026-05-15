@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CMS.Backend</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar-brand { font-weight: bold; color: #0d6efd !important; }
+        .table thead { background-color: #0d6efd; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">🏠 CMS.Backend</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/Category">Danh mục</a>
+                <a class="nav-link" href="/Post">Bài viết</a>
+                <a class="nav-link" href="/User">Người dùng</a>
+                <a class="nav-link text-primary" href="/swagger">Swagger API</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <footer class="text-center text-muted mt-5 py-3 border-top">
+        <small>ASP LTPV - Môn chuyên đề ASP.NET - Nguyễn Cao Thái</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

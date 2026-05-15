@@ -1,0 +1,31 @@
+@model IEnumerable<CMS.Data.Entities.Category>
+
+@{
+    ViewData["Title"] = "Danh sách danh mục";
+}
+
+<h2 class="text-primary mb-4">DANH SÁCH DANH MỤC (DỮ LIỆU MẪU)</h2>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên danh mục</th>
+            <th>Mô tả</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="text-muted mt-3">
+    <small>💡 Buổi 2: Dữ liệu này sẽ được thay bằng dữ liệu thật từ SQL Server qua EF Core.</small>
+</p>
