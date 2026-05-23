@@ -1,0 +1,38 @@
+@model IEnumerable<CMS.Data.Entities.User>
+
+@{
+    ViewData["Title"] = "Danh sách người dùng";
+}
+
+<h2 class="text-secondary mb-4">DANH SÁCH NGƯỜI DÙNG (DỮ LIỆU MẪU)</h2>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>git push origin --delete ten-branch-cua-ban
+            <th>Họ tên</th>
+            <th>Vai trò</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Username</td>
+                <td>@item.FullName</td>
+                <td>
+                    @if (item.Role == "Admin")
+                    {
+                        <span class="badge bg-danger">Admin</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Editor</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

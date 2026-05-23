@@ -1,0 +1,15 @@
+@model CMS.Data.Entities.Post
+
+@{
+    ViewData["Title"] = "Post Details";
+}
+
+<h2>@Model.Title</h2>
+<p>Category ID: @Model.CategoryId</p>
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <img src="@Model.ImageUrl" alt="Post image" style="max-width:300px;" />
+}
+<div>
+    @Html.Raw(Model.Content)
+</div>

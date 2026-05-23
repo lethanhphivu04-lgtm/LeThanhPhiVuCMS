@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# build
+bin/
+obj/
+
+# dotnet
+*.db
+*.db-journal
+
+# Local user secrets
+secrets.json
+
+# appsettings overrides
+CMS.Backend/appsettings.json
+
+# Rider
+.idea/
+
+# Temporary files
+*.tmp
+*.log
