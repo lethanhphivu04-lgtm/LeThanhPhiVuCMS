@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace CMS.Data.Entities
 {
     /// <summary>
@@ -8,18 +10,24 @@ namespace CMS.Data.Entities
     {
         public int Id { get; set; }
 
-        public string Title { get; set; } = string.Empty; // Tiêu đề bài viết
+        [Required(ErrorMessage = "Tiêu đề không được để trống")]
+        [StringLength(200, MinimumLength = 5,
+            ErrorMessage = "Tiêu đề phải từ 5 đến 200 ký tự")]
+        [Display(Name = "Tiêu đề")]
+        public string Title { get; set; } = string.Empty;
 
-        public string? Content { get; set; } // Nội dung chi tiết (hỗ trợ HTML từ CKEditor)
+        [Display(Name = "Nội dung")]
+        public string? Content { get; set; }
 
-        public string? ImageUrl { get; set; } // Đường dẫn hình ảnh đại diện
+        [Display(Name = "URL hình ảnh")]
+        public string? ImageUrl { get; set; }
 
-        public DateTime CreatedDate { get; set; } = DateTime.Now; // Ngày tạo, mặc định là hiện tại
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
 
-        // Khóa ngoại liên kết tới Category
+        [Required(ErrorMessage = "Vui lòng chọn danh mục")]
+        [Display(Name = "Danh mục")]
         public int CategoryId { get; set; }
 
-        // Navigation Property: bài viết thuộc về một danh mục
         public virtual Category? Category { get; set; }
     }
 }

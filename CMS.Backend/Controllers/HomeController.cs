@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+
 namespace CMS.Backend.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
         public IActionResult Index()
         {

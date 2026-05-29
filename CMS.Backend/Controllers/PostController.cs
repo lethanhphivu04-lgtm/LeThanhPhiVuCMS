@@ -5,7 +5,7 @@ using CMS.Data.Entities;
 
 namespace CMS.Backend.Controllers
 {
-    public class PostController : Controller
+    public class PostController : BaseController
     {
         private readonly ApplicationDbContext _context;
 

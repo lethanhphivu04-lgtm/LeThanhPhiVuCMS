@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace CMS.Data.Entities
 {
     /// <summary>
@@ -8,8 +10,14 @@ namespace CMS.Data.Entities
     {
         public int Id { get; set; }
 
-        public string Name { get; set; } = string.Empty; // Tên danh mục
+        [Required(ErrorMessage = "Tên danh mục không được để trống")]
+        [StringLength(100, MinimumLength = 2,
+            ErrorMessage = "Tên phải từ 2 đến 100 ký tự")]
+        [Display(Name = "Tên danh mục")]
+        public string Name { get; set; } = string.Empty;
 
+        [StringLength(500, ErrorMessage = "Mô tả không quá 500 ký tự")]
+        [Display(Name = "Mô tả")]
         public string? Description { get; set; }
 
         // Navigation Property: Một danh mục có nhiều bài viết

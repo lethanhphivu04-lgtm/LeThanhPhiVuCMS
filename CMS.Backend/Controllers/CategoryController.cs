@@ -4,7 +4,7 @@ using CMS.Data.Entities;
 
 namespace CMS.Backend.Controllers
 {
-    public class CategoryController : Controller
+    public class CategoryController : BaseController
     {
         private readonly ApplicationDbContext _context;
 
@@ -36,7 +36,7 @@ namespace CMS.Backend.Controllers
             {
                 _context.Categories.Add(model);   // thêm vào bộ nhớ
                 _context.SaveChanges();            // ghi xuống SQL
-                TempData["Success"] = "Thêm danh mục thành công.";
+                TempData["Success"] = $"Đã thêm danh mục '{model.Name}' thành công!";
                 return RedirectToAction("Index");
             }
             return View(model);
@@ -58,7 +58,7 @@ namespace CMS.Backend.Controllers
             {
                 _context.Categories.Update(model); // cập nhật bộ nhớ
                 _context.SaveChanges();             // ghi xuống SQL
-                TempData["Success"] = "Cập nhật danh mục thành công.";
+                TempData["Success"] = $"Đã cập nhật danh mục '{model.Name}'!";
                 return RedirectToAction("Index");
             }
             return View(model);
@@ -73,7 +73,7 @@ namespace CMS.Backend.Controllers
             {
                 _context.Categories.Remove(item); // đánh dấu xóa
                 _context.SaveChanges();            // ghi xuống SQL
-                TempData["Success"] = "Xóa danh mục thành công.";
+                TempData["Success"] = $"Đã xóa danh mục '{item.Name}'!";
             }
             return RedirectToAction("Index");
         }
