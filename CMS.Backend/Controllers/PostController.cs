@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CMS.Data;
+using CMS.Data.Entities;
 
 namespace CMS.Backend.Controllers
 {
@@ -13,6 +14,7 @@ namespace CMS.Backend.Controllers
             _context = context;
         }
 
+        // ?? READ ?????????????????????????????????????????????????
         public IActionResult Index()
         {
             var posts = _context.Posts
@@ -27,9 +29,68 @@ namespace CMS.Backend.Controllers
             var post = _context.Posts
                                .Include(p => p.Category)
                                .FirstOrDefault(p => p.Id == id);
-
             if (post == null) return NotFound();
             return View(post);
+        }
+
+        // ?? CREATE ???????????????????????????????????????????????
+        public IActionResult Create()
+        {
+            // Truy?n danh sách Category ?? hi?n dropdown
+            ViewBag.Categories = _context.Categories.ToList();
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Create(Post model)
+        {
+            if (ModelState.IsValid)
+            {
+                model.CreatedDate = DateTime.Now;
+                _context.Posts.Add(model);
+                _context.SaveChanges();
+                TempData["Success"] = "Thêm bài vi?t thành công.";
+                return RedirectToAction("Index");
+            }
+            ViewBag.Categories = _context.Categories.ToList();
+            return View(model);
+        }
+
+        // ?? EDIT ?????????????????????????????????????????????????
+        public IActionResult Edit(int id)
+        {
+            var post = _context.Posts.Find(id);
+            if (post == null) return NotFound();
+            ViewBag.Categories = _context.Categories.ToList();
+            return View(post);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Post model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Posts.Update(model);
+                _context.SaveChanges();
+                TempData["Success"] = "C?p nh?t bài vi?t thành công.";
+                return RedirectToAction("Index");
+            }
+            ViewBag.Categories = _context.Categories.ToList();
+            return View(model);
+        }
+
+        // ?? DELETE ???????????????????????????????????????????????
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            var post = _context.Posts.Find(id);
+            if (post != null)
+            {
+                _context.Posts.Remove(post);
+                _context.SaveChanges();
+                TempData["Success"] = "Xóa bài vi?t thành công.";
+            }
+            return RedirectToAction("Index");
         }
     }
 }

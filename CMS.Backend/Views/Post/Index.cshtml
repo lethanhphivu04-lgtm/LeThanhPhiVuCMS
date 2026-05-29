@@ -35,3 +35,70 @@
 <p class="text-muted mt-4">
     <small>💡 Buổi 2: Dữ liệu thật từ SQL Server. Buổi 8: ReactJS sẽ thay thế View này.</small>
 </p>
+@{
+    ViewData["Title"] = "Bài viết";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">Bài viết</h3>
+        <p class="text-muted mb-0">Bảng <code>Posts</code></p>
+    </div>
+    <a href="/Post/Create" class="btn btn-danger">+ Thêm bài viết</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th width="60">ID</th>
+                    <th>Tiêu đề</th>
+                    <th width="150">Danh mục</th>
+                    <th width="120">Ngày đăng</th>
+                    <th width="160">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@item.Id</td>
+                        <td><strong>@item.Title</strong></td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                @(item.Category?.Name ?? "—")
+                            </span>
+                        </td>
+                        <td class="text-muted small">
+                            @item.CreatedDate.ToString("dd/MM/yyyy")
+                        </td>
+                        <td>
+                            <a href="/Post/Details/@item.Id"
+                               class="btn btn-sm btn-outline-primary me-1">Xem</a>
+                            <a href="/Post/Edit/@item.Id"
+                               class="btn btn-sm btn-outline-warning me-1">Sửa</a>
+                            <form action="/Post/Delete/@item.Id" method="post"
+                                  style="display:inline"
+                                  onsubmit="return confirm('Xóa bài viết này?')">
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer text-muted small">
+        Tổng: <strong>@Model.Count()</strong> bài viết
+    </div>
+</div>

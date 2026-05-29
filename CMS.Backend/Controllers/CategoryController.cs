@@ -1,25 +1,81 @@
 using Microsoft.AspNetCore.Mvc;
+using CMS.Data;
 using CMS.Data.Entities;
 
 namespace CMS.Backend.Controllers
 {
-    // MVC Controller: kế thừa Controller (không phải ControllerBase)
-    // để có thể trả về View (giao diện HTML)
     public class CategoryController : Controller
     {
+        private readonly ApplicationDbContext _context;
+
+        public CategoryController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // ── READ: Danh sách ──────────────────────────────────────
         public IActionResult Index()
         {
-            // ── Buổi 1: Dữ liệu mẫu trực tiếp trong code ──────
-            // Buổi 2 sẽ thay bằng: var list = _context.Categories.ToList();
-            var list = new List<Category>
-            {
-                new Category { Id = 1, Name = "Tin Công Nghệ",  Description = "Review Laptop, AI" },
-                new Category { Id = 2, Name = "Giáo Dục",       Description = "Thông tin tuyển sinh" },
-                new Category { Id = 3, Name = "Thể Thao",       Description = "Bóng đá, Tennis..." },
-            };
+            var data = _context.Categories
+                               .OrderBy(c => c.Id)
+                               .ToList();
+            return View(data);
+        }
 
-            // Gửi danh sách này sang View để hiển thị
-            return View(list);
+        // ── CREATE: Hiện form thêm mới (GET) ─────────────────────
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // ── CREATE: Xử lý lưu dữ liệu (POST) ────────────────────
+        [HttpPost]
+        public IActionResult Create(Category model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Categories.Add(model);   // thêm vào bộ nhớ
+                _context.SaveChanges();            // ghi xuống SQL
+                TempData["Success"] = "Thêm danh mục thành công.";
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        // ── EDIT: Hiện form sửa (GET) ─────────────────────────────
+        public IActionResult Edit(int id)
+        {
+            var item = _context.Categories.Find(id);
+            if (item == null) return NotFound();
+            return View(item);
+        }
+
+        // ── EDIT: Xử lý lưu chỉnh sửa (POST) ────────────────────
+        [HttpPost]
+        public IActionResult Edit(Category model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Categories.Update(model); // cập nhật bộ nhớ
+                _context.SaveChanges();             // ghi xuống SQL
+                TempData["Success"] = "Cập nhật danh mục thành công.";
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        // ── DELETE: Xóa bản ghi (POST) ───────────────────────────
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            var item = _context.Categories.Find(id);
+            if (item != null)
+            {
+                _context.Categories.Remove(item); // đánh dấu xóa
+                _context.SaveChanges();            // ghi xuống SQL
+                TempData["Success"] = "Xóa danh mục thành công.";
+            }
+            return RedirectToAction("Index");
         }
     }
 }
