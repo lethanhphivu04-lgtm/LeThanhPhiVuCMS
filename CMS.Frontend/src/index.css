@@ -1,0 +1,19 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f4f6f9;
+    color: #212529;
+}
+
+table th, table td {
+    text-align: left;
+    border-color: #dee2e6;
+}
+
+table thead {
+    background: #f8f9fa;
+}
