@@ -1,30 +1,30 @@
 @model CMS.Data.Entities.Category
-@{ ViewData["Title"] = "S?a danh m?c"; }
+@{ ViewData["Title"] = "Sửa danh mục"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="page-title mb-0"><i class="bi bi-pencil-fill me-2 text-warning"></i>Sửa danh mục #@Model.Id</h3>
+    <a href="/Category" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i>Quay lại</a>
+</div>
 
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-warning fw-bold">
-                S?a danh m?c #@Model.Id
-            </div>
-            <div class="card-body">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body p-4">
                 <form action="/Category/Edit" method="post">
-                    <!-- B?t bu?c ph?i c� Id ?? EF bi?t s?a b?n ghi n�o -->
                     <input type="hidden" name="Id" value="@Model.Id" />
-
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
                     <div class="mb-3">
-                        <label class="form-label fw-bold">T�n danh m?c</label>
-                        <input name="Name" value="@Model.Name"
-                               class="form-control" required />
+                        <label class="form-label">Tên danh mục</label>
+                        <input name="Name" value="@Model.Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">M� t?</label>
-                        <textarea name="Description"
-                                  class="form-control" rows="3">@Model.Description</textarea>
+                    <div class="mb-4">
+                        <label class="form-label">Mô tả</label>
+                        <textarea name="Description" class="form-control" rows="3">@Model.Description</textarea>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-warning">C?p nh?t</button>
-                        <a href="/Category" class="btn btn-secondary">H?y</a>
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Cập nhật</button>
+                        <a href="/Category" class="btn btn-light border">Hủy</a>
                     </div>
                 </form>
             </div>

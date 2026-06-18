@@ -1,83 +1,87 @@
 @model CMS.Backend.ViewModels.LoginViewModel
 @{
-    ViewData["Title"] = "??ng nh?p";
-    Layout = null; // Trang login kh�ng d�ng Layout chung
+    ViewData["Title"] = "Đăng nhập";
+    Layout = null; // Trang login không dùng Layout chung
 }
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>??ng nh?p - CMS Admin</title>
+    <title>Đăng nhập - CMS Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
+        * { font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; }
         body {
-            background: linear-gradient(135deg, #1e2a3a 0%, #2563eb 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: radial-gradient(1200px 600px at 10% 10%, #312e81 0%, transparent 60%),
+                        radial-gradient(1000px 700px at 90% 90%, #6d28d9 0%, transparent 55%),
+                        linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
         }
+        .blob { position: fixed; border-radius: 50%; filter: blur(60px); opacity: .35; animation: float 12s ease-in-out infinite; }
+        .blob.a { width: 360px; height: 360px; background: #6366f1; top: -80px; left: -60px; }
+        .blob.b { width: 300px; height: 300px; background: #ec4899; bottom: -80px; right: -40px; animation-delay: -6s; }
+        @@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(30px); } }
         .login-card {
-            width: 400px;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 420px; max-width: 94vw; border-radius: 22px; position: relative; z-index: 2;
+            background: rgba(255,255,255,.97); backdrop-filter: blur(16px);
+            box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.4);
         }
+        .brand-badge {
+            width: 64px; height: 64px; border-radius: 18px;
+            background: linear-gradient(135deg,#6366f1,#8b5cf6);
+            display: grid; place-items: center; box-shadow: 0 12px 28px rgba(99,102,241,.5);
+        }
+        .form-control { border-radius: 12px; }
+        .form-control:focus { border-color:#6366f1; box-shadow:0 0 0 .2rem rgba(99,102,241,.18); }
+        .btn-login { border-radius: 12px; background: linear-gradient(135deg,#6366f1,#8b5cf6); border: none; box-shadow: 0 10px 24px rgba(99,102,241,.4); }
+        .btn-login:hover { filter: brightness(1.06); }
     </style>
 </head>
 <body>
-<div class="card login-card border-0">
+<div class="blob a"></div>
+<div class="blob b"></div>
+<div class="card login-card">
     <div class="card-body p-5">
         <div class="text-center mb-4">
-            <div class="bg-primary rounded-3 d-inline-flex p-3 mb-3">
-                <i class="bi bi-layers-fill fs-2 text-white"></i>
-            </div>
-            <h4 class="fw-bold">CMS Admin</h4>
-            <p class="text-muted small">??ng nh?p ?? qu?n tr? h? th?ng</p>
+            <div class="brand-badge d-inline-flex mb-3"><i class="bi bi-gem fs-2 text-white"></i></div>
+            <h4 class="fw-bold mb-1">ThaiCMS Admin</h4>
+            <p class="text-muted small mb-0">Đăng nhập để quản trị hệ thống</p>
         </div>
 
         @if (!ViewData.ModelState.IsValid)
         {
-            <div class="alert alert-danger">
-                <i class="bi bi-x-circle me-2"></i>
-                @Html.ValidationSummary(true)
-            </div>
+            <div class="alert alert-danger py-2"><i class="bi bi-x-circle me-2"></i>@Html.ValidationSummary(true)</div>
         }
-
         @if (TempData["Error"] != null)
         {
-            <div class="alert alert-danger">@TempData["Error"]</div>
+            <div class="alert alert-danger py-2">@TempData["Error"]</div>
         }
 
         <form method="post" action="/Auth/Login">
             <div class="mb-3">
-                <label class="form-label fw-bold">
-                    <i class="bi bi-person me-1"></i>T�n ??ng nh?p
-                </label>
-                <input name="Username" type="text"
-                       class="form-control form-control-lg"
-                       placeholder="Nh?p username..."
-                       value="@Model?.Username" />
+                <label class="form-label fw-semibold"><i class="bi bi-person me-1"></i>Tên đăng nhập</label>
+                <input name="Username" type="text" class="form-control form-control-lg"
+                       placeholder="Nhập username..." value="@Model?.Username" />
                 <span asp-validation-for="Username" class="text-danger small"></span>
             </div>
             <div class="mb-4">
-                <label class="form-label fw-bold">
-                    <i class="bi bi-lock me-1"></i>M?t kh?u
-                </label>
-                <input name="Password" type="password"
-                       class="form-control form-control-lg"
-                       placeholder="Nh?p m?t kh?u..." />
+                <label class="form-label fw-semibold"><i class="bi bi-lock me-1"></i>Mật khẩu</label>
+                <input name="Password" type="password" class="form-control form-control-lg"
+                       placeholder="Nhập mật khẩu..." />
                 <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg w-100">
-                <i class="bi bi-box-arrow-in-right me-2"></i>??ng nh?p
+            <button type="submit" class="btn btn-login btn-lg w-100 text-white">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
             </button>
         </form>
 
-        <div class="mt-4 p-3 bg-light rounded-3">
-            <p class="mb-1 small text-muted fw-bold">T�i kho?n m?u:</p>
-            <p class="mb-0 small">Username: <code>admin</code> | Password: <code>123456</code></p>
+        <div class="mt-4 p-3 rounded-3" style="background:#f1f5f9;">
+            <p class="mb-1 small text-muted fw-semibold">Tài khoản mẫu:</p>
+            <p class="mb-0 small">Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>123456</code></p>
         </div>
     </div>
 </div>

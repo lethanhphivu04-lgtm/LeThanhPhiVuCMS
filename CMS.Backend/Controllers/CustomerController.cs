@@ -3,7 +3,7 @@ using CMS.Data;
 
 namespace CMS.Backend.Controllers
 {
-    public class CustomerController : Controller
+    public class CustomerController : BaseController
     {
         private readonly ApplicationDbContext _context;
 

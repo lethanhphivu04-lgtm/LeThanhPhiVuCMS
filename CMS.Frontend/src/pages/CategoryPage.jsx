@@ -13,104 +13,84 @@ function CategoryPage() {
     const loadData = () => {
         setLoading(true);
         axios.get(`${API_BASE}/api/categories`)
-            .then(res => {
-                setCategories(res.data);
-                setLoading(false);
-            })
-            .catch(() => setLoading(false));
+            .then(res => setCategories(res.data))
+            .catch(() => {})
+            .finally(() => setLoading(false));
     };
 
-    useEffect(() => {
-        loadData();
-    }, []);
+    useEffect(loadData, []);
 
-    const handleDelete = (id, name) => {
+    const handleDelete = async (id, name) => {
         if (!window.confirm(`Xóa danh mục "${name}"?`)) return;
         setDeleting(id);
-        axios.delete(`${API_BASE}/api/categories/${id}`)
-            .then(() => {
-                alert("✅ Đã xóa thành công!");
-                loadData();
-            })
-            .catch(() => alert("❌ Xóa thất bại!"))
-            .finally(() => setDeleting(null));
+        try {
+            await axios.delete(`${API_BASE}/api/categories/${id}`);
+            loadData();
+        } catch {
+            alert("Xóa thất bại! Danh mục có thể đang chứa bài viết.");
+        } finally {
+            setDeleting(null);
+        }
     };
 
     if (loading) return <Loading />;
 
     return (
         <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-                <h2>📁 Danh mục tin tức ({categories.length})</h2>
-                <button
-                    onClick={() => navigate("/category/create")}
-                    style={{
-                        padding: "8px 18px", background: "#2563eb",
-                        color: "#fff", border: "none", borderRadius: "6px",
-                        cursor: "pointer", fontWeight: "600",
-                    }}
-                >
-                    + Thêm danh mục
+            <div className="d-flex justify-content-between align-items-center mb-3">
+                <h4 className="mb-0 fw-bold">
+                    <i className="bi bi-folder2 me-2 text-primary"></i>
+                    Danh mục tin tức <span className="badge bg-secondary">{categories.length}</span>
+                </h4>
+                <button className="btn btn-primary" onClick={() => navigate("/category/create")}>
+                    <i className="bi bi-plus-lg me-1"></i> Thêm danh mục
                 </button>
             </div>
 
-            <div style={{
-                background: "#fff", borderRadius: "10px",
-                boxShadow: "0 1px 4px rgba(0,0,0,.1)", overflow: "hidden",
-            }}>
-                <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                    <thead>
-                        <tr style={{ background: "#f8f9fa" }}>
-                            <th style={th}>ID</th>
-                            <th style={th}>Tên danh mục</th>
-                            <th style={th}>Mô tả</th>
-                            <th style={th}>Số bài viết</th>
-                            <th style={th}>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {categories.map(cat => (
-                            <tr key={cat.id} style={{ borderTop: "1px solid #f0f0f0" }}>
-                                <td style={td}><span style={{ color: "#999" }}>{cat.id}</span></td>
-                                <td style={td}><strong>{cat.name}</strong></td>
-                                <td style={td}><span style={{ color: "#666" }}>{cat.description}</span></td>
-                                <td style={td}>
-                                    <span style={{
-                                        background: "#dbeafe", color: "#1d4ed8",
-                                        padding: "2px 10px", borderRadius: "12px",
-                                        fontSize: "13px",
-                                    }}>
-                                        {cat.postCount} bài
-                                    </span>
-                                </td>
-                                <td style={td}>
-                                    <button onClick={() => navigate(`/category/edit/${cat.id}`)} style={btnEdit}>✏️ Sửa</button>
-                                    <button onClick={() => handleDelete(cat.id, cat.name)} disabled={deleting === cat.id} style={btnDelete}>
-                                        {deleting === cat.id ? "..." : "🗑️ Xóa"}
-                                    </button>
-                                </td>
+            <div className="card border-0 shadow-sm">
+                <div className="table-responsive">
+                    <table className="table table-hover align-middle mb-0">
+                        <thead className="table-light">
+                            <tr>
+                                <th className="ps-4" style={{ width: 60 }}>ID</th>
+                                <th>Tên danh mục</th>
+                                <th>Mô tả</th>
+                                <th>Bài viết</th>
+                                <th style={{ width: 160 }}></th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {categories.length === 0 ? (
+                                <tr><td colSpan={5} className="text-center text-muted py-5">Chưa có danh mục nào.</td></tr>
+                            ) : categories.map(cat => (
+                                <tr key={cat.id}>
+                                    <td className="ps-4 text-muted">{cat.id}</td>
+                                    <td className="fw-semibold">{cat.name}</td>
+                                    <td className="text-muted">{cat.description}</td>
+                                    <td>
+                                        <span className="badge bg-light text-dark border">{cat.postCount} bài</span>
+                                    </td>
+                                    <td className="pe-4 text-end">
+                                        <button className="btn btn-sm btn-outline-warning me-1"
+                                            onClick={() => navigate(`/category/edit/${cat.id}`)}>
+                                            <i className="bi bi-pencil"></i> Sửa
+                                        </button>
+                                        <button className="btn btn-sm btn-outline-danger"
+                                            disabled={deleting === cat.id}
+                                            onClick={() => handleDelete(cat.id, cat.name)}>
+                                            {deleting === cat.id
+                                                ? <span className="spinner-border spinner-border-sm"></span>
+                                                : <><i className="bi bi-trash"></i> Xóa</>}
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     );
 }
-
-const th = { padding: "12px 16px", textAlign: "left", fontWeight: "600", fontSize: "13px" };
-const td = { padding: "12px 16px" };
-const btnEdit = {
-    padding: "5px 12px", marginRight: "6px",
-    background: "#fef3c7", color: "#92400e",
-    border: "1px solid #fde68a", borderRadius: "5px",
-    cursor: "pointer", fontSize: "13px",
-};
-const btnDelete = {
-    padding: "5px 12px",
-    background: "#fee2e2", color: "#991b1b",
-    border: "1px solid #fecaca", borderRadius: "5px",
-    cursor: "pointer", fontSize: "13px",
-};
 
 export default CategoryPage;

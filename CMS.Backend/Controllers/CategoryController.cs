@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using CMS.Data;
 using CMS.Data.Entities;
 
@@ -16,7 +17,9 @@ namespace CMS.Backend.Controllers
         // ── READ: Danh sách ──────────────────────────────────────
         public IActionResult Index()
         {
+            // Include posts so PostCount in views works correctly
             var data = _context.Categories
+                               .Include(c => c.Posts)
                                .OrderBy(c => c.Id)
                                .ToList();
             return View(data);

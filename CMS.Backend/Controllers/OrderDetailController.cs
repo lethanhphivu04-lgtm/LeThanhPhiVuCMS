@@ -4,7 +4,7 @@ using CMS.Data;
 
 namespace CMS.Backend.Controllers
 {
-    public class OrderDetailController : Controller
+    public class OrderDetailController : BaseController
     {
         private readonly ApplicationDbContext _context;
 

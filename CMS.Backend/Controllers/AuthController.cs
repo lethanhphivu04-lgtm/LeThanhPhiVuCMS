@@ -16,7 +16,6 @@ namespace CMS.Backend.Controllers
         // GET: /Auth/Login
         public IActionResult Login()
         {
-            // N?u ?„ ??ng nh?p r?i thÏ v? trang ch?
             if (HttpContext.Session.GetString("AdminName") != null)
                 return RedirectToAction("Index", "Home");
 
@@ -30,23 +29,21 @@ namespace CMS.Backend.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // TÏm user trong DB kh?p username + password
             var user = _context.Users.FirstOrDefault(u =>
                 u.Username == model.Username &&
                 u.PasswordHash == model.Password);
 
             if (user == null)
             {
-                ModelState.AddModelError("", "TÍn ??ng nh?p ho?c m?t kh?u khÙng ?˙ng!");
+                ModelState.AddModelError("", "T√™n ƒëƒÉng nh·∫≠p ho·∫∑c m·∫≠t kh·∫©u kh√¥ng ƒë√∫ng!");
                 return View(model);
             }
 
-            // L?u thÙng tin v‡o Session
             HttpContext.Session.SetString("AdminName", user.FullName);
             HttpContext.Session.SetString("AdminRole", user.Role);
             HttpContext.Session.SetInt32("AdminId", user.Id);
 
-            TempData["Success"] = $"Ch‡o m?ng {user.FullName}!";
+            TempData["Success"] = $"Ch√†o m·ª´ng {user.FullName}!";
             return RedirectToAction("Index", "Home");
         }
 
@@ -54,8 +51,14 @@ namespace CMS.Backend.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
-            TempData["Success"] = "?„ ??ng xu?t th‡nh cÙng!";
+            TempData["Success"] = "ƒê√£ ƒëƒÉng xu·∫•t th√†nh c√¥ng!";
             return RedirectToAction("Login");
+        }
+
+        // GET: /Auth/AccessDenied
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }

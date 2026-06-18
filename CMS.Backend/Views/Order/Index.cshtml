@@ -1,28 +1,88 @@
 @model IEnumerable<CMS.Data.Entities.Order>
+@{ ViewData["Title"] = "Quản lý đơn hàng"; }
 
-@{
-    ViewData["Title"] = "Orders";
-}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold">Đơn hàng <span class="badge bg-secondary">@Model.Count()</span></h4>
+    <div class="d-flex gap-2 small text-muted align-items-center">
+        <span class="badge bg-warning text-dark">Chờ duyệt</span>
+        <span class="badge bg-info text-dark">Đang giao</span>
+        <span class="badge bg-success">Hoàn thành</span>
+    </div>
+</div>
 
-<h2>Orders</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>OrderDate</th>
-            <th>CustomerId</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach(var item in Model)
-    {
-        <tr>
-            <td>@item.Id</td>
-            <td>@item.OrderDate</td>
-            <td>@item.CustomerId</td>
-            <td>@item.Status</td>
-        </tr>
-    }
-    </tbody>
-</table>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">#</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Số SP</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th style="width:220px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var o in Model)
+            {
+                var total = o.OrderDetails?.Sum(d => d.Quantity * d.UnitPrice) ?? 0;
+                var itemCount = o.OrderDetails?.Count ?? 0;
+                string[] statusLabels = { "Chờ duyệt", "Đang giao", "Hoàn thành" };
+                string[] badgeClasses = { "bg-warning text-dark", "bg-info text-dark", "bg-success" };
+                <tr>
+                    <td class="ps-4 fw-bold">@o.Id</td>
+                    <td>
+                        <div class="fw-semibold">@(o.Customer?.FullName ?? "—")</div>
+                        <small class="text-muted">@(o.Customer?.Email ?? "")</small>
+                    </td>
+                    <td class="text-muted small">@o.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><span class="badge bg-light text-dark border">@itemCount SP</span></td>
+                    <td class="text-danger fw-bold">@total.ToString("N0") ₫</td>
+                    <td>
+                        <span class="badge @badgeClasses[o.Status]">@statusLabels[o.Status]</span>
+                        @if (!string.IsNullOrEmpty(o.Notes))
+                        {
+                            <br /><small class="text-muted">@o.Notes</small>
+                        }
+                    </td>
+                    <td>
+                        @if (o.Status == 0)
+                        {
+                            <form action="/Order/UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <input type="hidden" name="status" value="1" />
+                                <button class="btn btn-sm btn-info text-white me-1">
+                                    <i class="bi bi-truck"></i> Duyệt giao
+                                </button>
+                            </form>
+                        }
+                        @if (o.Status == 1)
+                        {
+                            <form action="/Order/UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <input type="hidden" name="status" value="2" />
+                                <button class="btn btn-sm btn-success me-1">
+                                    <i class="bi bi-check2-circle"></i> Hoàn thành
+                                </button>
+                            </form>
+                        }
+                        <form action="/Order/Delete" method="post" class="d-inline"
+                              onsubmit="return confirm('Xóa đơn hàng #@o.Id?')">
+                            <input type="hidden" name="id" value="@o.Id" />
+                            <button class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="7" class="text-center text-muted py-5">Chưa có đơn hàng nào.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

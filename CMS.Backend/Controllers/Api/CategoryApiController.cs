@@ -43,7 +43,7 @@ namespace CMS.Backend.Controllers.Api
                                .FirstOrDefault(c => c.Id == id);
 
             if (item == null)
-                return NotFound(new { message = $"Không tìm th?y danh m?c ID={id}" });
+                return NotFound(new { message = $"KhÃ´ng tÃ¬m tháº¥y danh má»¥c ID={id}" });
 
             return Ok(new
             {
@@ -71,7 +71,7 @@ namespace CMS.Backend.Controllers.Api
 
             return CreatedAtAction(nameof(GetById),
                 new { id = model.Id },
-                new { message = "T?o thành công", data = model });
+                new { message = "Táº¡o thÃ nh cÃ´ng", data = model });
         }
 
         // PUT: api/categories/5
@@ -79,19 +79,19 @@ namespace CMS.Backend.Controllers.Api
         public IActionResult Update(int id, [FromBody] Category model)
         {
             if (id != model.Id)
-                return BadRequest(new { message = "ID không kh?p" });
+                return BadRequest(new { message = "ID khÃ´ng khá»›p" });
 
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
             var exists = _context.Categories.Any(c => c.Id == id);
             if (!exists)
-                return NotFound(new { message = $"Không tìm th?y danh m?c ID={id}" });
+                return NotFound(new { message = $"KhÃ´ng tÃ¬m tháº¥y danh má»¥c ID={id}" });
 
             _context.Categories.Update(model);
             _context.SaveChanges();
 
-            return Ok(new { message = "C?p nh?t thành công", data = model });
+            return Ok(new { message = "Cáº­p nháº­t thÃ nh cÃ´ng", data = model });
         }
 
         // DELETE: api/categories/5
@@ -100,12 +100,12 @@ namespace CMS.Backend.Controllers.Api
         {
             var item = _context.Categories.Find(id);
             if (item == null)
-                return NotFound(new { message = $"Không tìm th?y danh m?c ID={id}" });
+                return NotFound(new { message = $"KhÃ´ng tÃ¬m tháº¥y danh má»¥c ID={id}" });
 
             _context.Categories.Remove(item);
             _context.SaveChanges();
 
-            return Ok(new { message = $"?ã xóa danh m?c '{item.Name}'" });
+            return Ok(new { message = $"ÄÃ£ xÃ³a danh má»¥c '{item.Name}'" });
         }
     }
 }

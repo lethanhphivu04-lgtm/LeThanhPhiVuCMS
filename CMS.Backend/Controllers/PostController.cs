@@ -14,7 +14,7 @@ namespace CMS.Backend.Controllers
             _context = context;
         }
 
-        // ?? READ ?????????????????????????????????????????????????
+        // ── READ ─────────────────────────────────────────────────
         public IActionResult Index()
         {
             var posts = _context.Posts
@@ -33,10 +33,10 @@ namespace CMS.Backend.Controllers
             return View(post);
         }
 
-        // ?? CREATE ???????????????????????????????????????????????
+        // ── CREATE ───────────────────────────────────────────────
         public IActionResult Create()
         {
-            // Truy?n danh s�ch Category ?? hi?n dropdown
+            // Truyền danh sách Category để hiển thị dropdown
             ViewBag.Categories = _context.Categories.ToList();
             return View();
         }
@@ -49,14 +49,14 @@ namespace CMS.Backend.Controllers
                 model.CreatedDate = DateTime.Now;
                 _context.Posts.Add(model);
                 _context.SaveChanges();
-                TempData["Success"] = "Th�m b�i vi?t th�nh c�ng.";
+                TempData["Success"] = "Thêm bài viết thành công.";
                 return RedirectToAction("Index");
             }
             ViewBag.Categories = _context.Categories.ToList();
             return View(model);
         }
 
-        // ?? EDIT ?????????????????????????????????????????????????
+        // ── EDIT ─────────────────────────────────────────────────
         public IActionResult Edit(int id)
         {
             var post = _context.Posts.Find(id);
@@ -72,14 +72,14 @@ namespace CMS.Backend.Controllers
             {
                 _context.Posts.Update(model);
                 _context.SaveChanges();
-                TempData["Success"] = "C?p nh?t b�i vi?t th�nh c�ng.";
+                TempData["Success"] = "Cập nhật bài viết thành công.";
                 return RedirectToAction("Index");
             }
             ViewBag.Categories = _context.Categories.ToList();
             return View(model);
         }
 
-        // ?? DELETE ???????????????????????????????????????????????
+        // ── DELETE ───────────────────────────────────────────────
         [HttpPost]
         public IActionResult Delete(int id)
         {
@@ -88,7 +88,7 @@ namespace CMS.Backend.Controllers
             {
                 _context.Posts.Remove(post);
                 _context.SaveChanges();
-                TempData["Success"] = "X�a b�i vi?t th�nh c�ng.";
+                TempData["Success"] = "Xóa bài viết thành công.";
             }
             return RedirectToAction("Index");
         }

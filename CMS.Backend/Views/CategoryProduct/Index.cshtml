@@ -1,26 +1,54 @@
 @model IEnumerable<CMS.Data.Entities.CategoryProduct>
+@{ ViewData["Title"] = "Danh mục sản phẩm"; }
 
-@{
-    ViewData["Title"] = "Category Products";
-}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold">Danh mục sản phẩm <span class="badge bg-secondary">@Model.Count()</span></h4>
+    <a href="/CategoryProduct/Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Thêm danh mục
+    </a>
+</div>
 
-<h2>Category Products</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Name</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach(var item in Model)
-    {
-        <tr>
-            <td>@item.Id</td>
-            <td>@item.Name</td>
-            <td>@item.Description</td>
-        </tr>
-    }
-    </tbody>
-</table>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4" style="width:50px">ID</th>
+                    <th>Tên danh mục</th>
+                    <th>Mô tả</th>
+                    <th>Số sản phẩm</th>
+                    <th style="width:160px"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="ps-4 text-muted">@c.Id</td>
+                    <td class="fw-semibold">@c.Name</td>
+                    <td class="text-muted">@c.Description</td>
+                    <td>
+                        <span class="badge bg-light text-dark border">@(c.Products?.Count ?? 0) SP</span>
+                    </td>
+                    <td class="text-end pe-4">
+                        <a href="/CategoryProduct/Edit/@c.Id" class="btn btn-sm btn-outline-warning me-1">
+                            <i class="bi bi-pencil"></i> Sửa
+                        </a>
+                        <form action="/CategoryProduct/Delete" method="post" class="d-inline"
+                              onsubmit="return confirm('Xóa danh mục \'@c.Name\'? Các sản phẩm trong danh mục này sẽ mất liên kết.')">
+                            <input type="hidden" name="id" value="@c.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted py-5">Chưa có danh mục nào.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

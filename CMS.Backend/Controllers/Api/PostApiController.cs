@@ -47,7 +47,7 @@ namespace CMS.Backend.Controllers.Api
                                .FirstOrDefault(p => p.Id == id);
 
             if (post == null)
-                return NotFound(new { message = $"KhÙng tÏm th?y b‡i vi?t ID={id}" });
+                return NotFound(new { message = $"Kh√¥ng t√¨m th·∫•y b√†i vi·∫øt ID={id}" });
 
             return Ok(new
             {
@@ -95,7 +95,7 @@ namespace CMS.Backend.Controllers.Api
 
             return CreatedAtAction(nameof(GetById),
                 new { id = model.Id },
-                new { message = "T?o b‡i vi?t th‡nh cÙng", data = model });
+                new { message = "T·∫°o b√†i vi·∫øt th√†nh c√¥ng", data = model });
         }
 
         // PUT: api/posts/5
@@ -103,16 +103,19 @@ namespace CMS.Backend.Controllers.Api
         public IActionResult Update(int id, [FromBody] Post model)
         {
             if (id != model.Id)
-                return BadRequest(new { message = "ID khÙng kh?p" });
+                return BadRequest(new { message = "ID kh√¥ng kh·ªõp" });
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
             var exists = _context.Posts.Any(p => p.Id == id);
             if (!exists)
-                return NotFound(new { message = $"KhÙng tÏm th?y b‡i vi?t ID={id}" });
+                return NotFound(new { message = $"Kh√¥ng t√¨m th·∫•y b√†i vi·∫øt ID={id}" });
 
             _context.Posts.Update(model);
             _context.SaveChanges();
 
-            return Ok(new { message = "C?p nh?t th‡nh cÙng", data = model });
+            return Ok(new { message = "C·∫≠p nh·∫≠t th√†nh c√¥ng", data = model });
         }
 
         // DELETE: api/posts/5
@@ -121,12 +124,12 @@ namespace CMS.Backend.Controllers.Api
         {
             var post = _context.Posts.Find(id);
             if (post == null)
-                return NotFound(new { message = $"KhÙng tÏm th?y b‡i vi?t ID={id}" });
+                return NotFound(new { message = $"Kh√¥ng t√¨m th·∫•y b√†i vi·∫øt ID={id}" });
 
             _context.Posts.Remove(post);
             _context.SaveChanges();
 
-            return Ok(new { message = $"?„ xÛa b‡i vi?t '{post.Title}'" });
+            return Ok(new { message = $"ƒê√£ x√≥a b√†i vi·∫øt '{post.Title}'" });
         }
     }
 }

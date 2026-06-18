@@ -1,19 +1,166 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* ============================================================
+   LUXE — Design System cho cửa hàng thời trang (React store)
+   Layered trên Bootstrap 5: enhance, không phá vỡ.
+   ============================================================ */
+
+:root {
+    --ink: #16130f;
+    --ink-soft: #4b4640;
+    --muted: #8b8378;
+    --line: #ece8e1;
+    --paper: #faf8f4;
+    --paper-2: #ffffff;
+
+    --brand: #111111;
+    --accent: #ff3d68;
+    --accent-2: #ff8a4c;
+    --accent-grad: linear-gradient(120deg, #ff3d68 0%, #ff8a4c 100%);
+    --violet-grad: linear-gradient(120deg, #7c3aed 0%, #ec4899 100%);
+    --gold: #c9a24b;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 1px 2px rgba(22,19,15,.06), 0 6px 18px rgba(22,19,15,.06);
+    --shadow-md: 0 10px 30px rgba(22,19,15,.10);
+    --shadow-lg: 0 24px 60px rgba(22,19,15,.18);
+    --ease: cubic-bezier(.22,.61,.36,1);
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    background: #f4f6f9;
-    color: #212529;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-table th, table td {
-    text-align: left;
-    border-color: #dee2e6;
+h1,h2,h3,h4,h5,h6 { font-family: "Sora", "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+
+::selection { background: var(--accent); color: #fff; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: #d8d2c8; border-radius: 8px; border: 3px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: #c2bbae; }
+
+/* ── Utilities ──────────────────────────────────────────── */
+.gradient-text {
+    background: var(--accent-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.gradient-text-violet {
+    background: var(--violet-grad);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 
-table thead {
-    background: #f8f9fa;
+.glass {
+    background: rgba(255,255,255,.65);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255,255,255,.5);
+}
+.glass-dark {
+    background: rgba(18,16,13,.55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.hover-lift { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+/* 3D tilt card — JS sets --rx/--ry; falls back gracefully */
+.tilt {
+    transform-style: preserve-3d;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    will-change: transform;
+}
+.tilt-inner { transform: translateZ(40px); }
+
+.eyebrow {
+    text-transform: uppercase; letter-spacing: .32em; font-size: 11px;
+    font-weight: 700; color: var(--muted);
+}
+
+.section-title { font-weight: 800; font-size: clamp(22px, 3vw, 34px); letter-spacing: -.03em; }
+
+.pill {
+    border-radius: 999px; padding: .42rem 1.1rem; font-weight: 600; font-size: 14px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    transition: all .2s var(--ease); cursor: pointer;
+}
+.pill:hover { border-color: var(--ink); }
+.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ── Bootstrap component enhancements (store only) ──────── */
+.app-shell .card { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+
+.btn { font-weight: 600; border-radius: 12px; letter-spacing: .01em; }
+.btn-luxe {
+    background: var(--ink); color: #fff; border: none; border-radius: 999px;
+    padding: .7rem 1.6rem; font-weight: 700; transition: all .3s var(--ease);
+    box-shadow: 0 10px 24px rgba(22,19,15,.18);
+}
+.btn-luxe:hover { color:#fff; transform: translateY(-2px); box-shadow: 0 16px 32px rgba(22,19,15,.26); }
+.btn-accent {
+    background: var(--accent-grad); color: #fff; border: none; border-radius: 999px;
+    padding: .7rem 1.6rem; font-weight: 700; transition: all .3s var(--ease);
+    box-shadow: 0 12px 26px rgba(255,61,104,.34);
+}
+.btn-accent:hover { color:#fff; transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 18px 36px rgba(255,61,104,.44); }
+.btn-ghost {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .65rem 1.4rem; font-weight: 600;
+    transition: all .25s var(--ease);
+}
+.btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+.badge-soft { background: var(--paper); color: var(--ink-soft); border: 1px solid var(--line); font-weight: 600; border-radius: 8px; padding: .35em .7em; }
+
+.form-control, .form-select { border-radius: 12px; border-color: var(--line); padding: .6rem .9rem; }
+.form-control:focus, .form-select:focus { border-color: var(--ink); box-shadow: 0 0 0 .2rem rgba(22,19,15,.08); }
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.reveal { opacity: 0; }
+.reveal.in { animation: fadeUp .7s var(--ease) forwards; }
+
+.skeleton {
+    background: linear-gradient(90deg, #eee 25%, #f5f5f5 37%, #eee 63%);
+    background-size: 800px 100%; animation: shimmer 1.4s infinite linear;
+}
+
+/* Marquee ticker */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee__track { display: inline-flex; gap: 3rem; animation: marquee 22s linear infinite; }
+
+/* Floating decorative blobs */
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; pointer-events: none; z-index: 0; }
+
+/* Card image zoom on hover */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform .7s var(--ease); }
+.img-zoom:hover img { transform: scale(1.08); }
+
+/* Underline link animation */
+.link-underline { position: relative; text-decoration: none; color: var(--ink); }
+.link-underline::after {
+    content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 2px;
+    background: var(--ink); transition: width .3s var(--ease);
+}
+.link-underline:hover::after { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+    .tilt { transform: none !important; }
 }
